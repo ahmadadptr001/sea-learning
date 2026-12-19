@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/banner.svg" alt="Sea Learning — Kelas yang rapi, dari materi hingga nilai" width="100%" />
+  <img src="docs/assets/banner.png" alt="Sea Learning — Semua yang dibutuhkan kelas: materi kelas, penilaian, dan nilai dikembalikan" width="100%" />
 </div>
 
 <br />
@@ -16,7 +16,7 @@
 **Platform kelas online untuk guru dan siswa.**  
 Materi, tugas, rubrik, kalender, dan buku nilai disatukan dalam satu ruang kelas yang rapi, cepat, dan mudah dipakai.
 
-[Ringkasan](#-tentang-sea-learning) · [Tujuan](#-latar-belakang--tujuan) · [Fitur](#-fitur-utama) · [Peran](#-dua-peran-satu-kelas) · [Alur](#-alur-kolaborasi) · [Arsitektur](#-arsitektur--teknologi) · [Keamanan](#-keamanan--privasi) · [PRD](PRD.md)
+[Ringkasan](#-tentang-sea-learning) · [Tujuan](#-latar-belakang--tujuan) · [Fitur](#-fitur-utama) · [Peran](#-dua-peran-satu-kelas) · [Alur](#-alur-kolaborasi) · [Arsitektur](#-arsitektur--teknologi) · [Keamanan](#-keamanan--privasi)
 
 </div>
 
@@ -236,7 +236,6 @@ sea-learning/
 ├── docs/assets/            # Gambar dokumentasi (banner, tujuan, alur, arsitektur)
 ├── end2end/                # Pengujian Playwright dan fixture
 ├── scripts/                # Skrip persiapan LibreOffice
-├── PRD.md                  # Product Requirements Document lengkap
 └── README.md
 ```
 
@@ -274,7 +273,6 @@ sea-learning/
 
 | Berkas | Isi |
 | --- | --- |
-| [`PRD.md`](PRD.md) | Product Requirements Document: 19 layar, alur, model data, aturan bisnis, dan sistem desain |
 | [`docs/assets/`](docs/assets/) | Gambar dokumentasi: banner, tujuan, alur kolaborasi, dan arsitektur |
 | [`src/server/schema.sql`](src/server/schema.sql) | Skema database SQLite |
 | [`end2end/`](end2end/) | Pengujian end-to-end Playwright untuk akun, kelas, pembelajaran, pratinjau, dan tampilan |
