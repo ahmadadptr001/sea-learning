@@ -1,0 +1,16 @@
+pub mod about;
+pub mod calendar;
+pub mod composer;
+pub mod grades;
+pub mod grading;
+pub mod help;
+pub mod home;
+pub mod home_dashboard;
+pub mod login;
+pub mod materials;
+pub mod people;
+pub mod profile;
+pub mod settings;
+pub mod stream;
+pub mod student;
+pub mod tasks;

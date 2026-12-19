@@ -1,0 +1,190 @@
+#produk>h2 {margin-bottom:clamp(18px,2.3vw,32px)}
+.class-flow {
+  position:relative; display:block; container-type:inline-size;
+  width:min(100%,1094px); margin:0 auto clamp(24px,3vw,42px);
+}
+.flow-stage {
+  --sheet:20.84cqi;
+  --paper-height:calc(var(--sheet) * 1.36842);
+  --panel-width:21.4cqi;
+  --edge:5cqi;
+  --tile:clamp(38px,5cqi,54px);
+  --rule:var(--flow-line,#122a5017);
+  --accent:var(--flow-glow,#8240ff);
+  --lift:var(--flow-shadow,0 17px 30px -14px #203d672e,0 2px 4px #172e4e12);
+  position:relative; isolation:isolate; overflow:clip;
+  height:calc(var(--paper-height) + clamp(116px,14cqi,156px));
+  color:var(--flow-ink,#17202e); font-family:var(--heading);
+}
+.flow-feed {
+  position:absolute; inset:0 50% 0 0; overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 21%);
+}
+.flow-paper,.flow-output {
+  position:absolute; top:50%; translate:0 -50%;
+  font-size:calc(var(--sheet) / 19); line-height:1.25;
+  letter-spacing:-.018em;
+}
+.flow-paper {
+  right:0; width:var(--sheet); height:var(--paper-height);
+  padding:0 1.5em 1.28em; display:flex; flex-direction:column;
+  border-radius:1.5em; background:var(--flow-sheet,#fff);
+  box-shadow:var(--lift),inset 0 0 0 1px var(--rule);
+}
+.flow-caption,.flow-pair,.flow-sign,.flow-field {display:flex; align-items:center}
+.flow-caption {flex:0 0 4.15em; gap:.6em; white-space:nowrap}
+.flow-paper .flow-caption {border-bottom:1px solid var(--rule)}
+.flow-caption svg {width:1.48em; height:auto}
+.flow-caption strong {font-weight:650; font-size:1.16em; letter-spacing:-.03em}
+.flow-caption small,.flow-status {margin-left:auto}
+.flow-stage small,.flow-pair span {color:var(--flow-muted,#626b76); font-size:1em; font-weight:500}
+.flow-caption small {font-size:.92em}
+.flow-cover {margin-top:1em; width:100%; height:auto; border-radius:.92em}
+.flow-topic {margin:.86em 0 auto}
+.flow-topic strong {display:block; margin-top:.05em; font-size:1.72em; line-height:1.16; letter-spacing:-.045em; font-weight:630}
+.flow-pair {justify-content:space-between; min-height:1.82em}
+.flow-pair b {font-weight:650}
+.flow-letter .flow-topic {margin:1.55em 0 1.7em}
+.flow-letter .flow-topic strong {font-size:1.6em}
+.flow-letter .flow-pair {flex:1; border-top:1px solid var(--rule)}
+.flow-sign {padding-top:1.2em; justify-content:space-between; border-top:1px solid var(--rule)}
+.flow-sign svg {width:5.4em; height:auto}
+.flow-sign i {
+  width:5.2em; height:1.7em; opacity:.7;
+  background:repeating-linear-gradient(90deg,currentColor 0 .14em,transparent .14em .25em,
+    currentColor .25em .31em,transparent .31em .5em,currentColor .5em .75em,transparent .75em .92em);
+}
+.flow-grades .flow-topic {margin-top:1.45em}
+.flow-grades .flow-topic strong {font-size:2.3em}
+.flow-grades .flow-topic span {font-size:.6em; color:var(--flow-muted,#626b76)}
+.flow-chart {
+  height:4.9em; display:flex; align-items:flex-end; gap:.27em;
+  margin:0 0 1.5em; mask-image:linear-gradient(90deg,#0003,#000);
+}
+.flow-chart i {flex:1; background:#3277e9; border-radius:.22em}
+.flow-grades .flow-pair {min-height:2.5em}
+
+// A single result surface with one stream of particles for each field.
+.flow-output {
+  right:var(--edge); width:var(--panel-width);
+  font-size:calc(var(--panel-width) / 19.5);
+  height:calc(var(--paper-height) - .4cqi);
+  background:var(--flow-panel,#f0f3f8); border-radius:2.5em;
+  box-shadow:var(--lift),inset 0 1px 2px #ffffff30,0 0 0 1px var(--rule);
+}
+.flow-result {position:absolute; inset:0; display:flex; flex-direction:column; padding:0 .46em .46em}
+.flow-result .flow-caption {padding:0 1.16em; flex-basis:4.46em}
+.flow-result .flow-caption strong {font-size:1.21em}
+.flow-status {
+  display:grid; place-items:center; flex:none;
+  width:1.42em; aspect-ratio:1; border-radius:50%;
+  color:var(--accent); border:1.5px solid;
+}
+.flow-status svg {width:85%; stroke-width:3}
+.class-flow[data-moving] .flow-result:not([data-done]) .flow-status {
+  border:0;
+  background:conic-gradient(currentColor var(--scanned),var(--rule) 0);
+  mask-image:radial-gradient(closest-side,transparent 73%,#000 81%);
+  svg {display:none}
+}
+.flow-fields {background:var(--flow-field,#fff); flex:1; display:grid; grid-template-rows:repeat(4,1fr); border-radius:2.04em; overflow:hidden}
+.flow-field {gap:.94em; padding:0 1.34em}
+.flow-field+.flow-field {border-top:1px solid var(--rule)}
+.flow-field span {
+  width:2.92em; aspect-ratio:1; border-radius:50%; display:grid; place-items:center;
+  background:color-mix(in srgb,currentColor 13%,transparent);
+}
+.flow-field:nth-child(1) span {color:#3682fc}
+.flow-field:nth-child(2) span {color:#a06cf4}
+.flow-field:nth-child(3) span {color:#e48229}
+.flow-field:nth-child(4) span {color:#16aa8c}
+.flow-field svg {width:1.45em; height:auto}
+.flow-field strong {display:block; font-size:1.25em; margin-top:.05em; font-weight:625; letter-spacing:-.033em}
+
+// Keep one complete example available before activation and in reduced motion.
+.class-flow:not([data-ready]) :is(.flow-paper,.flow-result):not(:first-child) {display:none}
+.class-flow:not([data-moving]) .flow-paper {right:calc(var(--tile) * .5 + 4cqi)}
+.class-flow:not([data-moving]) .flow-feed {mask-image:none}
+.flow-particles {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.flow-axis {
+  position:absolute; left:50%; top:50%; translate:-50% -50%; display:grid; place-items:center;
+  width:max(44px,var(--tile)); height:max(44px,var(--tile)); border-radius:29%;
+  color:var(--accent); isolation:isolate;
+}
+.flow-axis::before,.flow-axis::after {
+  position:absolute; content:""; pointer-events:none; left:50%; top:50%; translate:-50% -50%; z-index:-1;
+  height:calc(var(--paper-height) * 1.19); width:2px;
+  background:linear-gradient(transparent,currentColor 10%,#e0caff 52%,currentColor 90%,transparent);
+  filter:drop-shadow(0 0 5px currentColor);
+}
+.flow-axis::after {
+  width:calc(var(--tile) * 1.85);
+  background:radial-gradient(ellipse closest-side,color-mix(in srgb,currentColor 34%,transparent),transparent);
+  filter:blur(5px);
+}
+.flow-axis span {
+  display:grid; place-items:center; width:var(--tile); aspect-ratio:1; border-radius:31%;
+  background:linear-gradient(150deg,#fff,#e9efff);
+  box-shadow:0 0 0 1px #6b46c226,0 3px 10px #3d21a424,0 0 32px #9055ff3b;
+}
+.flow-axis img {width:63%; height:auto}
+.flow-axis:hover span {box-shadow:0 0 0 1px #7e5eff99,0 6px 14px #593db92e,0 0 40px #935bff80}
+.flow-toggle {
+  position:absolute; right:0; bottom:0; color:var(--secondary); border:1px solid var(--line); background:var(--surface);
+}
+.flow-toggle:hover {background:var(--high)}
+.flow-toggle svg {stroke-width:2.3}
+@keyframes scan-glow {from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference) {
+  .flow-axis::after {animation:scan-glow 1.55s ease-in-out infinite alternate}
+  .flow-axis span {transition:box-shadow .25s,scale .2s}
+  .flow-axis:active span {scale:.91}
+  .class-flow:is(.paused,:not([data-visible])) .flow-axis::after {animation-play-state:paused}
+}
+@media (prefers-reduced-motion:reduce), print {
+  .flow-toggle {display:none}
+}
+@container (max-width:880px) {
+  .flow-stage {--sheet:25cqi; --panel-width:26cqi; --edge:3.4cqi}
+}
+@container (max-width:680px) {
+  .flow-stage {--sheet:31cqi; --panel-width:34cqi; --edge:2cqi}
+  .flow-field span {width:2.6em}
+  .flow-result .flow-caption {padding:0 1em}
+}
+@container (max-width:470px) {
+  .flow-stage {
+    --sheet:36cqi; --panel-width:39cqi; --edge:1cqi;
+    --paper-height:max(174px,calc(var(--sheet)*1.44)); --tile:clamp(32px,10cqi,40px);
+  }
+  .flow-paper {padding:0 .82em .84em; font-size:clamp(8.75px,2.73cqi,11px)}
+  .flow-caption {flex-basis:3.5em; gap:.4em}
+  .flow-cover {margin-top:.74em; max-height:40%; object-fit:cover}
+  .flow-topic strong {font-size:1.45em}
+  .flow-letter .flow-topic {margin:.9em 0}
+  .flow-letter .flow-topic strong {font-size:1.28em}
+  .flow-grades .flow-topic {margin-top:.76em}
+  .flow-grades .flow-topic strong {font-size:1.75em}
+  .flow-chart {height:3.9em; gap:.18em; margin:.5em 0}
+  .flow-grades .flow-pair {min-height:2em}
+  .flow-sign {padding-top:.7em}
+  .flow-sign svg {width:4.2em}
+  .flow-sign i {width:3.8em}
+  .flow-output {font-size:clamp(9px,2.83cqi,11px)}
+  .flow-field {gap:.5em; padding:0 .7em}
+  .flow-field span {width:auto; background:none}
+  .flow-field strong {font-size:1.15em}
+  .flow-result .flow-caption strong {font-size:1.04em}
+  .flow-result .flow-caption {padding:0 .54em}
+  .flow-result .flow-caption>svg {display:none}
+  .flow-status {border-width:1px}
+  .class-flow:not([data-moving]) .flow-paper {right:calc(var(--tile) * .5 + 2.5cqi)}
+}
+@container (max-width:314px) {
+  .flow-sign {padding-top:.38em}
+  .flow-paper .flow-caption small {display:none}
+  .flow-caption strong {font-size:1.06em}
+  .flow-caption {gap:.3em}
+  .flow-grades .flow-pair {min-height:1.84em}
+  .flow-letter .flow-topic strong {font-size:1.23em}
+}

@@ -1,0 +1,69 @@
+.laser-stage {
+  --beam-height:clamp(296px,min(46vw,60svh),660px);
+  --beam-space:clamp(20px,5vw,76px);
+  --beam-x:60%;
+  --bleed:clamp(12px,50vw - 620px,128px);
+  --beam:rgb(var(--laser-rgb,34 100 232));
+  --core:var(--laser-core,#f8fbff);
+  isolation:isolate; position:relative;
+  padding:var(--beam-height) var(--beam-space) 0;
+  margin:clamp(72px,7.5vw,128px) 0 0;
+}
+.laser-stage .cta {position:relative}
+sea-laser-flow {
+  --feather:calc(var(--beam-space) + var(--bleed) + 12px);
+  display:block; position:absolute; inset:0 calc(-1 * var(--bleed)); pointer-events:none; user-select:none;
+  // Give the light room to taper off on both sides of the rounded card.
+  mask-image:
+    linear-gradient(90deg,transparent, #0001 calc(.2 * var(--feather)), #000 var(--feather),
+      #000 calc(100% - var(--feather)), #0001 calc(100% - .2 * var(--feather)),transparent),
+    linear-gradient(transparent,#000 calc(.34 * var(--beam-height)),
+      #000 calc(var(--beam-height) + 24px),#0004 84%,transparent 96%);
+  mask-composite:intersect;
+  overflow:hidden;
+}
+sea-laser-flow canvas {display:block; width:100%; height:100%; opacity:0}
+sea-laser-flow[data-rendered] canvas {opacity:1}
+.laser-toggle {
+  position:absolute; right:var(--beam-space); top:calc(var(--beam-height) - 74px);
+  border:1px solid var(--line); background:var(--surface); color:var(--secondary);
+}
+.laser-toggle:hover {background:var(--high)}
+.laser-toggle svg {stroke-width:2.3}
+
+// A light column and edge glow also work without a WebGL context.
+sea-laser-flow:not([data-rendered]) {
+  &::before, &::after {content:""; position:absolute}
+  &::before {
+    top:0; width:100%; height:calc(var(--beam-height) + 1px);
+    background:
+      linear-gradient(90deg,transparent,var(--beam) 40%,var(--core) 49% 51%,var(--beam) 60%,transparent) var(--beam-x) center/15px 100% no-repeat,
+      radial-gradient(ellipse 4% 125% at var(--beam-x) 100%,var(--beam),transparent),
+      radial-gradient(ellipse 40% 32% at var(--beam-x) 100%,var(--beam),transparent);
+    transform-origin:var(--beam-x) center;
+    opacity:.68;
+  }
+  &::after {
+    inset:var(--beam-height) calc(var(--beam-space) + var(--bleed)) 0; border-radius:36px;
+    box-shadow:0 -2px 4px var(--beam),0 -8px 34px color-mix(in srgb,var(--beam) 42%,transparent);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .laser-stage:not(.paused) sea-laser-flow[data-visible]:not([data-rendered])::before {
+    animation:laser-breathe 3.5s ease-in-out infinite alternate;
+  }
+}
+@keyframes laser-breathe {to {opacity:.96; transform:scaleX(1.15)}}
+@media (max-width:599px) {
+  .laser-stage{margin-inline:-15px; --bleed:0px; --beam-space:18px; --beam-height:clamp(216px,35svh,340px)}
+  .laser-stage .cta{padding:48px 20px}
+  .laser-stage h2{font-size:clamp(26px,7.5vw,30px)}
+  sea-laser-flow:not([data-rendered])::after {border-radius:24px}
+}
+@media (prefers-reduced-motion:reduce), print {
+  .laser-toggle {display:none}
+}
+@media print {
+  sea-laser-flow {display:none}
+  .laser-stage {padding:40px 0 0}
+}

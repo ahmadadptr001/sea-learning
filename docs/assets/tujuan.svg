@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">Tujuan Sea Learning</title>
+  <desc id="desc">Diagram empat masalah kelas dan solusi yang ditawarkan Sea Learning.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFD"/>
+      <stop offset="1" stop-color="#EEF4FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1F3A5F" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="540" fill="url(#bg)"/>
+  <circle cx="1210" cy="60" r="150" fill="#D3E3FD" fill-opacity="0.55"/>
+  <circle cx="60" cy="500" r="120" fill="#C4EED0" fill-opacity="0.4"/>
+
+  <text x="56" y="64" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6" fill="#041E49">Tujuan Sea Learning</text>
+  <text x="56" y="94" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="15" fill="#444746">Dari masalah nyata di kelas menuju satu ruang belajar yang rapi dan terhubung.</text>
+
+  <rect x="948" y="38" width="276" height="40" rx="20" fill="#041E49"/>
+  <circle cx="972" cy="58" r="6" fill="#8AB4F8"/>
+  <text x="988" y="63" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF">Visi: rapi dari materi hingga nilai</text>
+
+  <!-- column headers -->
+  <rect x="56" y="118" width="132" height="32" rx="16" fill="#F9DEDC"/>
+  <text x="122" y="139" text-anchor="middle" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#410E0B">MASALAH</text>
+  <text x="200" y="139" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#747775">yang sering dialami guru &amp; siswa</text>
+
+  <rect x="684" y="118" width="164" height="32" rx="16" fill="#D3E3FD"/>
+  <text x="766" y="139" text-anchor="middle" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#041E49">SOLUSI SEA LEARNING</text>
+  <text x="862" y="139" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#747775">dalam satu alur yang konsisten</text>
+
+  <!-- rows -->
+  <g font-family="DM Sans, Segoe UI, Roboto, sans-serif">
+    <!-- row 1 -->
+    <g filter="url(#shadow)"><rect x="56" y="164" width="540" height="76" rx="18" fill="#FFFFFF"/></g>
+    <rect x="74" y="182" width="40" height="40" rx="12" fill="#F9DEDC"/>
+    <text x="94" y="208" text-anchor="middle" font-size="17" font-weight="700" fill="#B3261E">1</text>
+    <text x="130" y="196" font-size="15.5" font-weight="700" fill="#1F1F1F">Materi tersebar di banyak kanal</text>
+    <text x="130" y="218" font-size="12.5" fill="#444746">Berkas terkirim lewat grup pesan, sulit ditemukan kembali.</text>
+
+    <g filter="url(#shadow)"><rect x="684" y="164" width="540" height="76" rx="18" fill="#FFFFFF"/></g>
+    <rect x="684" y="164" width="6" height="76" rx="3" fill="#0B57D0"/>
+    <rect x="704" y="182" width="40" height="40" rx="12" fill="#D3E3FD"/>
+    <path d="M715 202l7 7 12-13" fill="none" stroke="#0B57D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="760" y="196" font-size="15.5" font-weight="700" fill="#1F1F1F">Materi terstruktur per topik</text>
+    <text x="760" y="218" font-size="12.5" fill="#444746">Status draf, terjadwal, terbit, plus statistik siapa yang sudah membuka.</text>
+
+    <!-- row 2 -->
+    <g filter="url(#shadow)"><rect x="56" y="252" width="540" height="76" rx="18" fill="#FFFFFF"/></g>
+    <rect x="74" y="270" width="40" height="40" rx="12" fill="#F9DEDC"/>
+    <text x="94" y="296" text-anchor="middle" font-size="17" font-weight="700" fill="#B3261E">2</text>
+    <text x="130" y="284" font-size="15.5" font-weight="700" fill="#1F1F1F">Tenggat hanya diingat sendiri</text>
+    <text x="130" y="306" font-size="12.5" fill="#444746">Siswa melewatkan tugas karena tidak ada satu daftar terpusat.</text>
+
+    <g filter="url(#shadow)"><rect x="684" y="252" width="540" height="76" rx="18" fill="#FFFFFF"/></g>
+    <rect x="684" y="252" width="6" height="76" rx="3" fill="#0B57D0"/>
+    <rect x="704" y="270" width="40" height="40" rx="12" fill="#D3E3FD"/>
+    <path d="M715 290l7 7 12-13" fill="none" stroke="#0B57D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="760" y="284" font-size="15.5" font-weight="700" fill="#1F1F1F">Satu daftar tugas dan kalender</text>
+    <text x="760" y="306" font-size="12.5" fill="#444746">Tenggat jelas untuk guru dan siswa, dikelompokkan per waktu.</text>
+
+    <!-- row 3 -->
+    <g filter="url(#shadow)"><rect x="56" y="340" width="540" height="76" rx="18" fill="#FFFFFF"/></g>
+    <rect x="74" y="358" width="40" height="40" rx="12" fill="#F9DEDC"/>
+    <text x="94" y="384" text-anchor="middle" font-size="17" font-weight="700" fill="#B3261E">3</text>
+    <text x="130" y="372" font-size="15.5" font-weight="700" fill="#1F1F1F">Penilaian tanpa rubrik baku</text>
+    <text x="130" y="394" font-size="12.5" fill="#444746">Nilai dicatat manual dan sulit dipertanggungjawabkan.</text>
+
+    <g filter="url(#shadow)"><rect x="684" y="340" width="540" height="76" rx="18" fill="#FFFFFF"/></g>
+    <rect x="684" y="340" width="6" height="76" rx="3" fill="#0B57D0"/>
+    <rect x="704" y="358" width="40" height="40" rx="12" fill="#D3E3FD"/>
+    <path d="M715 378l7 7 12-13" fill="none" stroke="#0B57D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="760" y="372" font-size="15.5" font-weight="700" fill="#1F1F1F">Rubrik dan komentar pribadi</text>
+    <text x="760" y="394" font-size="12.5" fill="#444746">Skor terhitung otomatis, umpan balik terukur, revisi bisa diminta.</text>
+
+    <!-- row 4 -->
+    <g filter="url(#shadow)"><rect x="56" y="428" width="540" height="76" rx="18" fill="#FFFFFF"/></g>
+    <rect x="74" y="446" width="40" height="40" rx="12" fill="#F9DEDC"/>
+    <text x="94" y="472" text-anchor="middle" font-size="17" font-weight="700" fill="#B3261E">4</text>
+    <text x="130" y="460" font-size="15.5" font-weight="700" fill="#1F1F1F">Progres kelas tidak terlihat</text>
+    <text x="130" y="482" font-size="12.5" fill="#444746">Guru tidak tahu siapa yang sudah membaca atau mengumpulkan.</text>
+
+    <g filter="url(#shadow)"><rect x="684" y="428" width="540" height="76" rx="18" fill="#FFFFFF"/></g>
+    <rect x="684" y="428" width="6" height="76" rx="3" fill="#0B57D0"/>
+    <rect x="704" y="446" width="40" height="40" rx="12" fill="#D3E3FD"/>
+    <path d="M715 466l7 7 12-13" fill="none" stroke="#0B57D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="760" y="460" font-size="15.5" font-weight="700" fill="#1F1F1F">Buku nilai dan rekap aktivitas</text>
+    <text x="760" y="482" font-size="12.5" fill="#444746">Pantau kemajuan seluruh kelas dan ekspor nilai ke CSV atau XLSX.</text>
+  </g>
+
+  <!-- center arrows -->
+  <g fill="#0B57D0">
+    <circle cx="640" cy="202" r="16" fill="#FFFFFF" stroke="#D3E3FD" stroke-width="2"/>
+    <path d="M632 202h14m-5-5 5 5-5 5" fill="none" stroke="#0B57D0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="640" cy="290" r="16" fill="#FFFFFF" stroke="#D3E3FD" stroke-width="2"/>
+    <path d="M632 290h14m-5-5 5 5-5 5" fill="none" stroke="#0B57D0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="640" cy="378" r="16" fill="#FFFFFF" stroke="#D3E3FD" stroke-width="2"/>
+    <path d="M632 378h14m-5-5 5 5-5 5" fill="none" stroke="#0B57D0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="640" cy="466" r="16" fill="#FFFFFF" stroke="#D3E3FD" stroke-width="2"/>
+    <path d="M632 466h14m-5-5 5 5-5 5" fill="none" stroke="#0B57D0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

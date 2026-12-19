@@ -1,0 +1,90 @@
+// Keep the text and links as normal click targets. Touch scrolling is
+// reserved for the row, with a separate six-dot handle for dragging.
+.class-order {display:flex; flex-direction:column; position:relative; gap:2px}
+.class-order[data-moving] .class-item {
+  transform:translateY(var(--row-shift,0px));
+  transition:transform .2s cubic-bezier(.2,.8,.18,1);
+}
+.class-order[data-moving] .class-item.drag-source {opacity:0}
+.class-order[data-moving]::before {
+  content:""; position:absolute; inset:0 0 auto; height:44px; border-radius:24px;
+  transform:translateY(var(--slot)); border:1px dashed var(--primary);
+  background:color-mix(in srgb,var(--blue-bg) 55%,transparent);
+  transition:transform .17s cubic-bezier(.2,.75,.25,1);
+}
+.class-order:empty {display:none}
+.class-order.sortable .class-item,.movable {position:relative; user-select:none; -webkit-user-drag:none}
+.class-order.sortable .class-item {padding-right:6px; gap:10px}
+.class-order .side-text {min-width:0}
+.class-grab,.agenda-grab {
+  display:inline-grid; place-items:center; flex:none; width:30px; height:34px;
+  margin-left:auto; color:inherit; opacity:.62; cursor:grab;
+  touch-action:none; -webkit-touch-callout:none; border-radius:12px;
+}
+.class-grab:hover,.agenda-grab:hover {opacity:1; background:color-mix(in srgb,currentColor 10%,transparent)}
+.agenda-grab {margin:0; width:32px; height:36px}
+.agenda-entry .agenda-grab {margin-left:-9px; margin-right:-8px}
+.stack-card.movable {position:absolute}
+.stack-card .agenda-grab {display:none}
+.event-stack[data-open] .agenda-grab {display:grid; position:absolute; top:5px; right:5px}
+.event-stack[data-open] [data-right] .agenda-grab {right:auto; left:5px}
+.event-stack[data-open] .movable .agenda-sheet {cursor:grab}
+.event-stack[data-open] .movable .sheet-heading {padding-right:18px}
+.event-stack[data-open] .movable[data-right] .sheet-heading {padding-right:0; padding-left:18px}
+@media (min-width:1024px) {
+  .folded .sidebar:not(:hover):not(:has(:focus-visible)) .class-grab {display:none}
+  .folded .sidebar h2 + .class-order {margin-top:12px}
+  .folded .sidebar:is(:hover,:has(:focus-visible)) h2 + .class-order {margin-top:0}
+}
+@media (hover:hover) and (pointer:fine) {
+  .class-grab {opacity:0; transition:opacity .14s}
+  .class-item:hover .class-grab,.class-item:focus-visible .class-grab {opacity:.8}
+}
+@media (pointer:coarse) {
+  .class-grab,.agenda-grab {width:38px;height:40px}
+}
+html[data-dragging], html[data-dragging] * {
+  cursor:grabbing!important; user-select:none!important; -webkit-user-select:none!important;
+}
+html[data-dragging] .drag-source {opacity:.28}
+.agenda-entry[data-drop]::after {
+  content:""; position:absolute; left:10px; right:10px; height:3px;
+  border-radius:3px; background:var(--primary); opacity:0; pointer-events:none;
+}
+html[data-dragging] [data-drop="before"]::after {top:-3px;opacity:1}
+html[data-dragging] [data-drop="after"]::after {bottom:-3px;opacity:1}
+[data-drop="date"] {
+  background:color-mix(in srgb,var(--blue-bg) 48%,var(--surface));
+  box-shadow:inset 0 0 0 2px var(--primary); border-radius:14px;
+}
+// Leave the centres of neighbouring dates available as drop targets.
+html[data-dragging="agenda"] .event-stack[data-open] .agenda-sheets .stack-card {
+  transform:translate3d(calc(-50% + var(--x)),calc(var(--y) - 43px),0) rotate(var(--tilt)) scale(.74);
+  transition:transform .16s ease-out;
+  .agenda-sheet {transform:none}
+}
+html[data-dragging] .stack-card.drag-source {pointer-events:none}
+html[data-dragging] .stack-card[data-drop] {outline:3px solid var(--primary);outline-offset:2px;border-radius:16px}
+html[data-dragging] .event-stack[data-away] .agenda-sheets {opacity:.2}
+.drop-label {
+  position:fixed; inset:0 auto auto 0; margin:0; padding:7px 13px;
+  background:#153661; color:white; font:600 13px/1.35 var(--heading);
+  border:0; border-radius:22px; box-shadow:0 3px 9px #1c3b6540; z-index:201;
+  pointer-events:none; white-space:nowrap;
+}
+.paper-effect,.class-shadow {
+  margin:0; inset:0 auto auto 0; position:fixed; pointer-events:none; border:0;
+  padding:0; overflow:visible; max-height:none; max-width:none; z-index:200;
+}
+.paper-effect {
+  width:300px; height:300px; background:transparent;
+  filter:drop-shadow(0 8px 10px #12326044);
+}
+.class-shadow {
+  display:flex; align-items:center; gap:10px; height:44px; border-radius:24px;
+  padding:0 12px; font:500 14px/1.3 Roboto,sans-serif;
+  color:var(--row-ink); background:var(--row-bg);
+  box-shadow:0 6px 18px #17346b38,0 0 0 1px #88a2c52b;
+  .class-avatar {color:var(--avatar-ink); background:var(--avatar-bg)}
+  .class-grab {opacity:.7; margin-left:auto}
+}

@@ -1,0 +1,178 @@
+// Map selalu menempati satu sel. Lembar terangkat di atas kisi tanpa
+// mengubah tinggi baris, termasuk di tepi area kalender yang bisa digulir.
+.event-stack {
+  display:block; position:relative; isolation:isolate; container-type:inline-size;
+  width:min(calc(100% - 10px),152px); min-height:156px; aspect-ratio:.82; margin:10px auto 12px;
+}
+.week .event-stack {margin-top:21px}
+.folder-back,.folder-leaves,.folder-leaves::before,.folder-leaves::after,.folder-pocket {
+  position:absolute; pointer-events:none; border-radius:10px;
+}
+.folder-back {
+  inset:43% 3% 2%; border-radius:13px;
+  background:linear-gradient(100deg,#89b0e4,#6085be 40%,#587eb5 88%,#81a9e1);
+  box-shadow:inset 0 1px 2px #385b9f70,0 4px 8px #2e5f9d22;
+}
+.folder-leaves {
+  inset:12% 11% 18%;
+  background:linear-gradient(120deg,#f8faff,#cdd9ed);
+  box-shadow:0 0 0 1px #c8d3e3,0 2px 5px #15326233;
+  transform:rotate(6deg); transform-origin:bottom;
+  transition:transform .36s cubic-bezier(.2,.8,.3,1);
+}
+.folder-leaves::before,.folder-leaves::after {
+  content:""; inset:0; transform-origin:bottom; border-radius:8px;
+  background:linear-gradient(110deg,#e6f2ff,#c3d9f1);
+  border:1px solid #b7d1ea; box-shadow:0 2px 4px #0b28561a,inset 0 1px 1px #fff8;
+}
+.folder-leaves::before {transform:translateY(-5%) rotate(-13deg)}
+.folder-leaves::after {transform:translateY(6%) rotate(4deg)}
+.folder-pocket {
+  inset:auto 2% 0; height:28%; z-index:4;
+  background:url("/calendar-pocket.svg") center/100% 100% no-repeat;
+  filter:drop-shadow(0 -1px 1px #325d992e);
+  transform-origin:bottom;
+  transition:transform .3s cubic-bezier(.18,.8,.24,1);
+}
+.folder-grip {
+  position:absolute; inset:0; width:100%; height:100%; border-radius:12px;
+  display:flex; justify-content:center; align-items:flex-end;
+}
+.folder-grip span {
+  position:relative; z-index:5; display:flex; align-items:center; justify-content:center;
+  height:23%; gap:2px; font:650 clamp(11px,9cqi,13px)/1.2 var(--heading);
+  color:#15355e;
+}
+.folder-grip svg {transition:transform .25s}
+.event-stack[data-open] {
+  .folder-back {box-shadow:inset 0 2px 5px #476aa0,0 5px 9px #234d812e}
+  .folder-pocket {transform:perspective(220px) rotateX(-20deg) scaleX(1.03)}
+  .folder-leaves {transform:translateY(6%) scale(.88,.68) rotate(1deg)}
+  .folder-grip svg {transform:rotate(180deg)}
+  &:has(.fan-controls:not([hidden])) .folder-grip span {visibility:hidden}
+}
+
+.agenda-sheets {
+  position:absolute; inset:0; z-index:3; pointer-events:none;
+  border:0; padding:0; margin:0; overflow:visible; background:none; color:#101623;
+}
+.stack-card {
+  position:absolute; top:0; left:50%; width:84%; height:84%;
+  pointer-events:auto; transform:translateX(-50%);
+}
+.event-stack:not([data-open]) .stack-card:not(:first-child) {display:none}
+.agenda-sheets .agenda-sheet {
+  position:relative; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+  width:100%; height:100%; overflow:hidden; padding:clamp(7px,6cqi,10px) 7% clamp(18px,13cqi,21px);
+  border:1px solid #d3dfed; border-radius:11px;
+  background:linear-gradient(135deg,#fff 4%,#f8faff 64%,#eff4fb);
+  color:#263958; font:500 clamp(12px,9cqi,13.5px)/1.25 Roboto,sans-serif; text-align:left;
+  box-shadow:0 2px 5px #284f7f26,0 1px 1px #fff inset;
+}
+.sheet-heading {display:grid; grid-template-columns:minmax(0,1fr); gap:2px; margin-bottom:1px}
+.sheet-heading strong {
+  font:700 clamp(13px,10.8cqi,16px)/1.15 var(--heading); letter-spacing:-.02em;
+  overflow:hidden; overflow-wrap:anywhere; text-overflow:ellipsis; display:-webkit-box;
+  -webkit-box-orient:vertical; -webkit-line-clamp:2;
+}
+.sheet-heading small {
+  color:#607088; font:500 clamp(11px,8.5cqi,12px)/1.2 var(--heading);
+  text-overflow:ellipsis; white-space:nowrap; overflow:hidden;
+}
+.sheet-row {display:flex; align-items:center; gap:6%; min-width:0}
+.sheet-row+.sheet-row {border-top:1px solid #d6dfeb; padding-top:4px}
+.agenda-sheet .sheet-row svg {width:clamp(13px,12cqi,18px); height:auto; color:#4878b8}
+.sheet-title {flex:1; min-height:0}
+.sheet-title>span:first-of-type {
+  min-width:0; display:-webkit-box; -webkit-box-orient:vertical;
+  -webkit-line-clamp:2; overflow:hidden; text-overflow:ellipsis;
+}
+.sheet-time,.sheet-grade {color:#516582; font-size:.96em; font-variant-numeric:tabular-nums}
+.sheet-tick {margin-left:auto}
+.agenda-sheet .sheet-tick svg {color:#208059;stroke-width:2.6}
+.sheet-sent {margin-left:auto; font-size:12px; color:#156746}
+.sheet-grade b {margin-left:auto; font-size:1.24em; line-height:1; color:#3468ab; font-weight:700}
+.sheet-grade small {font-size:.75em; color:inherit}
+.event-stack:not([data-open]) {
+  .sheet-grade small,.sheet-sent,.agenda-sheet:has(.sheet-grade) .sheet-time {display:none}
+  .sheet-tick {position:absolute; bottom:clamp(18px,13cqi,21px); right:7%}
+  .agenda-sheet:has(.sheet-grade) .sheet-tick {display:none}
+}
+@container (width < 106px) {
+  .event-stack:not([data-open]) {
+    .sheet-row {gap:4px}
+    .sheet-title>svg {display:none}
+    .sheet-heading {margin-bottom:0}
+  }
+}
+
+// Posisi dan sudut setiap lembar mengikuti ruang di sekitar map.
+.event-stack[data-open] .agenda-sheets {
+  position:fixed; inset:auto; display:block; max-width:none; max-height:none;
+  .stack-card {
+    width:var(--sheet-w); height:var(--sheet-h); z-index:var(--depth);
+    transform:translate3d(calc(-50% + var(--x)),var(--y),0) rotate(var(--tilt));
+  }
+  &[data-inspect] .stack-card:hover,.stack-card:has(:focus-visible) {z-index:10}
+  .agenda-sheet {
+    justify-content:center; padding:14px 8%; border-radius:17px; font-size:15px; line-height:1.4;
+    box-shadow:0 2px 4px #14366112,0 8px 22px -5px #14366140,0 0 0 1px #fffc inset;
+    transition:transform .22s cubic-bezier(.18,.8,.22,1),box-shadow .2s,border-color .2s;
+  }
+  .sheet-heading {margin-bottom:6px}
+  .stack-card[data-right] .sheet-heading {text-align:right}
+  .sheet-heading strong {font-size:21px}
+  .sheet-heading small {font-size:14px}
+  .sheet-row {flex:none; gap:10px; padding-block:7px}
+  .sheet-row svg {width:19px}
+  .sheet-title>span:first-of-type {-webkit-line-clamp:3; overflow-wrap:anywhere}
+  .agenda-sheet:has(.sheet-grade) .sheet-title>span:first-of-type {-webkit-line-clamp:2}
+  &[data-inspect] .stack-card:hover .agenda-sheet,.stack-card:has(:focus-visible) .agenda-sheet {
+    transform:translateY(-10px) rotate(calc(var(--tilt) * -.8)) scale(1.03);
+    border-color:#93b4e3;
+    box-shadow:0 3px 6px #06245421,0 14px 28px -4px #06245440,0 0 0 1px #fff inset;
+  }
+}
+@media (max-width:499px) {
+  .event-stack[data-open] .agenda-sheets {
+    .agenda-sheet {font-size:13px; padding:10px 7%}
+    .sheet-heading strong {font-size:17px}
+    .sheet-heading small {font-size:13px}
+    .sheet-row {gap:6px; padding-block:6px}
+    .sheet-row svg {width:16px}
+    .sheet-heading {margin-bottom:4px}
+    .sheet-sent {display:none}
+  }
+}
+.fan-controls {
+  position:absolute; bottom:-4px; left:50%; transform:translateX(calc(-50% + var(--control-x)));
+  display:flex; align-items:center; justify-content:space-between;
+  z-index:12; pointer-events:auto; background:#d7e8ff; color:#234e85; border-radius:26px;
+  box-shadow:0 3px 10px #1d528233,0 1px 1px #e9f4ff6b inset;
+  font:700 12px/1 var(--heading); white-space:nowrap;
+}
+.fan-controls button {width:44px; height:44px; border-radius:50%; color:inherit}
+.fan-controls button:hover {background:#ffffff26}
+.dark .event-stack {
+  .folder-back {background:linear-gradient(105deg,#5677a4,#2e4770,#486a9a)}
+  .folder-leaves,.folder-leaves::before,.folder-leaves::after {
+    background:linear-gradient(110deg,#556a89,#3b506f);
+    border-color:#667c9d; box-shadow:0 2px 4px #101b3244;
+  }
+  .folder-pocket {filter:brightness(.84) saturate(.8)}
+  .folder-grip span {color:#101e36}
+  .agenda-sheet {
+    color:#e8effc; border-color:#4d6586;
+    background:linear-gradient(135deg,#354660,#27364c);
+    box-shadow:0 3px 8px #0e1c3644;
+  }
+  &[data-open] .agenda-sheet {box-shadow:0 4px 18px #050c1c96}
+  .sheet-row+.sheet-row {border-top-color:#526581}
+  .sheet-heading small,.sheet-time,.sheet-grade {color:#c0cfe4}
+  .sheet-row svg,.sheet-grade b {color:#a5c9ff}
+  .sheet-tick svg,.sheet-sent {color:#89d6ad}
+}
+@media (prefers-reduced-motion:reduce) {
+  .event-stack .folder-pocket,.event-stack .folder-leaves,.folder-grip svg,
+  .event-stack[data-open] .agenda-sheets .agenda-sheet {transition:none}
+}

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">Arsitektur Sea Learning</title>
+  <desc id="desc">Tiga lapisan: browser dengan Leptos dan WebAssembly, server Axum dengan layanan kelas dan keamanan, serta penyimpanan SQLite dan berkas lokal.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFD"/>
+      <stop offset="1" stop-color="#EEF4FF"/>
+    </linearGradient>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#0B57D0"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1F3A5F" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="620" fill="url(#bg)"/>
+  <circle cx="1240" cy="40" r="120" fill="#D3E3FD" fill-opacity="0.55"/>
+
+  <text x="56" y="50" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.5" fill="#041E49">Arsitektur Sea Learning</text>
+  <text x="56" y="78" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="14.5" fill="#444746">Rust dari ujung ke ujung — Leptos untuk antarmuka, Axum untuk layanan, SQLite untuk data lokal.</text>
+
+  <!-- client -->
+  <g filter="url(#shadow)"><rect x="56" y="112" width="340" height="424" rx="22" fill="#FFFFFF"/></g>
+  <rect x="56" y="112" width="340" height="6" rx="3" fill="#0B57D0"/>
+  <rect x="80" y="136" width="96" height="24" rx="12" fill="#D3E3FD"/>
+  <text x="128" y="152" text-anchor="middle" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#041E49">BROWSER</text>
+  <text x="80" y="190" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700" fill="#041E49">Leptos + WebAssembly</text>
+  <line x1="80" y1="208" x2="372" y2="208" stroke="#E1E3E1"/>
+  <g font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="13.5" fill="#1F1F1F">
+    <circle cx="88" cy="234" r="4" fill="#0B57D0"/><text x="104" y="239">Hydrate &amp; interaksi reaktif</text>
+    <circle cx="88" cy="278" r="4" fill="#0B57D0"/><text x="104" y="283">PDF.js &amp; pembaca dokumen</text>
+    <circle cx="88" cy="322" r="4" fill="#0B57D0"/><text x="104" y="327">Komentar per kutipan teks</text>
+    <circle cx="88" cy="366" r="4" fill="#0B57D0"/><text x="104" y="371">Kalender &amp; papan seret-lepas</text>
+    <circle cx="88" cy="410" r="4" fill="#0B57D0"/><text x="104" y="415">Tema terang / gelap</text>
+    <circle cx="88" cy="454" r="4" fill="#0B57D0"/><text x="104" y="459">Kursor &amp; animasi halus</text>
+  </g>
+  <rect x="80" y="486" width="292" height="30" rx="10" fill="#F0F4F9"/>
+  <text x="96" y="506" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#444746">Dirender di server, lalu dihidrasi di peramban</text>
+
+  <!-- server -->
+  <g filter="url(#shadow)"><rect x="470" y="112" width="340" height="424" rx="22" fill="#FFFFFF"/></g>
+  <rect x="470" y="112" width="340" height="6" rx="3" fill="#146C2E"/>
+  <rect x="494" y="136" width="96" height="24" rx="12" fill="#C4EED0"/>
+  <text x="542" y="152" text-anchor="middle" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#072711">SERVER</text>
+  <text x="494" y="190" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700" fill="#041E49">Axum + Leptos SSR</text>
+  <line x1="494" y1="208" x2="786" y2="208" stroke="#E1E3E1"/>
+  <g font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="13.5" fill="#1F1F1F">
+    <circle cx="502" cy="234" r="4" fill="#146C2E"/><text x="518" y="239">SSR halaman &amp; API JSON</text>
+    <circle cx="502" cy="278" r="4" fill="#146C2E"/><text x="518" y="283">Akun, sesi, Argon2, TOTP</text>
+    <circle cx="502" cy="322" r="4" fill="#146C2E"/><text x="518" y="327">Kelas, materi, tugas, rubrik</text>
+    <circle cx="502" cy="366" r="4" fill="#146C2E"/><text x="518" y="371">Pemindaian berkas jawaban</text>
+    <circle cx="502" cy="410" r="4" fill="#146C2E"/><text x="518" y="415">Konversi Office → PDF</text>
+    <circle cx="502" cy="454" r="4" fill="#146C2E"/><text x="518" y="459">Notifikasi email via SMTP</text>
+  </g>
+  <rect x="494" y="486" width="292" height="30" rx="10" fill="#F0F4F9"/>
+  <text x="510" y="506" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#444746">Hak akses diperiksa di setiap permintaan</text>
+
+  <!-- data -->
+  <g filter="url(#shadow)"><rect x="884" y="112" width="340" height="424" rx="22" fill="#FFFFFF"/></g>
+  <rect x="884" y="112" width="340" height="6" rx="3" fill="#B06000"/>
+  <rect x="908" y="136" width="110" height="24" rx="12" fill="#FEEFC3"/>
+  <text x="963" y="152" text-anchor="middle" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#3B2E00">DATA LOKAL</text>
+  <text x="908" y="190" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700" fill="#041E49">SQLite &amp; Penyimpanan</text>
+  <line x1="908" y1="208" x2="1200" y2="208" stroke="#E1E3E1"/>
+
+  <rect x="908" y="226" width="292" height="58" rx="14" fill="#F0F4F9"/>
+  <text x="926" y="251" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F">lumina.sqlite3</text>
+  <text x="926" y="270" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#444746">Akun, sesi, kelas, aktivitas, nilai</text>
+
+  <rect x="908" y="294" width="292" height="58" rx="14" fill="#F0F4F9"/>
+  <text x="926" y="319" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F">data/files/</text>
+  <text x="926" y="338" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#444746">Berkas materi &amp; jawaban asli</text>
+
+  <rect x="908" y="362" width="292" height="58" rx="14" fill="#F0F4F9"/>
+  <text x="926" y="387" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#1F1F1F">data/previews/</text>
+  <text x="926" y="406" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#444746">Cache PDF hasil konversi Office</text>
+
+  <rect x="908" y="432" width="292" height="82" rx="14" fill="#F8FAFD" stroke="#E1E3E1"/>
+  <text x="926" y="457" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" fill="#0B57D0">Layanan pendukung</text>
+  <text x="926" y="477" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#444746">LibreOffice headless · Defender /</text>
+  <text x="926" y="494" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#444746">ClamAV · SMTP · PDF.js</text>
+
+  <!-- arrows -->
+  <g stroke="#0B57D0" stroke-width="2.4" marker-start="url(#head)" marker-end="url(#head)">
+    <line x1="402" y1="324" x2="464" y2="324"/>
+    <line x1="816" y1="324" x2="878" y2="324"/>
+  </g>
+  <text x="433" y="306" text-anchor="middle" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#0B57D0">HTTP</text>
+  <text x="847" y="306" text-anchor="middle" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="700" fill="#0B57D0">SQL</text>
+
+  <!-- security strip -->
+  <rect x="56" y="556" width="1168" height="44" rx="22" fill="#041E49"/>
+  <text x="84" y="583" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#8AB4F8">KEAMANAN</text>
+  <g font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#FFFFFF">
+    <circle cx="196" cy="578" r="3.5" fill="#C4EED0"/><text x="208" y="583">Cookie sesi HttpOnly</text>
+    <circle cx="382" cy="578" r="3.5" fill="#C4EED0"/><text x="394" y="583">Verifikasi dua langkah</text>
+    <circle cx="570" cy="578" r="3.5" fill="#C4EED0"/><text x="582" y="583">Pemindaian unggahan</text>
+    <circle cx="752" cy="578" r="3.5" fill="#C4EED0"/><text x="764" y="583">Hak akses per kelas</text>
+    <circle cx="924" cy="578" r="3.5" fill="#C4EED0"/><text x="936" y="583">Batas ukuran berkas</text>
+    <circle cx="1102" cy="578" r="3.5" fill="#C4EED0"/><text x="1114" y="583">Kode pemulihan</text>
+  </g>
+</svg>

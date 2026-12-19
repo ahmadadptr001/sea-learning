@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Alur kolaborasi guru dan siswa di Sea Learning</title>
+  <desc id="desc">Dua jalur delapan langkah: guru membuat kelas, mengunggah materi, menyusun tugas, dan menilai; siswa bergabung, membaca materi, menyerahkan tugas, dan menerima umpan balik.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFD"/>
+      <stop offset="1" stop-color="#F1F6FF"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#8AB4F8"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="600" fill="url(#bg)"/>
+  <circle cx="1228" cy="40" r="110" fill="#D3E3FD" fill-opacity="0.5"/>
+
+  <text x="56" y="48" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.5" fill="#041E49">Alur Kolaborasi Guru &amp; Siswa</text>
+  <text x="56" y="76" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="14.5" fill="#444746">Dari kelas dibuat hingga umpan balik diterima — setiap langkah saling terhubung.</text>
+
+  <!-- teacher lane -->
+  <rect x="56" y="96" width="1168" height="200" rx="24" fill="#FFFFFF" stroke="#D9E4F5" stroke-width="1.5"/>
+  <circle cx="96" cy="120" r="14" fill="#0B57D0"/>
+  <path d="M89 121l5 5 9-10" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="125" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#041E49">Guru</text>
+  <text x="166" y="125" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#747775">merancang kelas, materi, tugas, dan penilaian</text>
+
+  <!-- student lane -->
+  <rect x="56" y="376" width="1168" height="200" rx="24" fill="#FFFFFF" stroke="#CDEBD6" stroke-width="1.5"/>
+  <circle cx="96" cy="400" r="14" fill="#146C2E"/>
+  <path d="M89 401l5 5 9-10" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="405" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#072711">Siswa</text>
+  <text x="170" y="405" font-family="DM Sans, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#747775">bergabung, belajar, menyerahkan pekerjaan, dan menerima umpan balik</text>
+
+  <!-- connectors -->
+  <g stroke="#8AB4F8" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="215" y1="278" x2="215" y2="368" marker-end="url(#arrow)"/>
+    <line x1="498" y1="278" x2="498" y2="368" marker-end="url(#arrow)"/>
+    <line x1="781" y1="278" x2="781" y2="368" marker-end="url(#arrow)"/>
+    <line x1="1064" y1="278" x2="1064" y2="368" marker-end="url(#arrow)"/>
+  </g>
+
+  <g font-family="DM Sans, Segoe UI, Roboto, sans-serif">
+    <!-- teacher steps -->
+    <g filter="url(#shadow)"><rect x="84" y="142" width="263" height="130" rx="16" fill="#F0F4F9"/></g>
+    <circle cx="112" cy="170" r="15" fill="#0B57D0"/>
+    <text x="112" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="138" y="176" font-size="16" font-weight="700" fill="#041E49">Buat kelas</text>
+    <text x="106" y="212" font-size="12.5" fill="#444746">Pilih nama dan warna tema, lalu</text>
+    <text x="106" y="231" font-size="12.5" fill="#444746">bagikan tautan atau kode kelas.</text>
+    <rect x="106" y="246" width="92" height="16" rx="8" fill="#D3E3FD"/>
+    <text x="152" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="#041E49">Tautan &amp; kode</text>
+
+    <g filter="url(#shadow)"><rect x="367" y="142" width="263" height="130" rx="16" fill="#F0F4F9"/></g>
+    <circle cx="395" cy="170" r="15" fill="#0B57D0"/>
+    <text x="395" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="421" y="176" font-size="16" font-weight="700" fill="#041E49">Unggah materi</text>
+    <text x="389" y="212" font-size="12.5" fill="#444746">Susun berkas per topik, atur draf,</text>
+    <text x="389" y="231" font-size="12.5" fill="#444746">terjadwal, atau terbit ke kelas.</text>
+    <rect x="389" y="246" width="70" height="16" rx="8" fill="#C4EED0"/>
+    <text x="424" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="#072711">Terbit</text>
+
+    <g filter="url(#shadow)"><rect x="650" y="142" width="263" height="130" rx="16" fill="#F0F4F9"/></g>
+    <circle cx="678" cy="170" r="15" fill="#0B57D0"/>
+    <text x="678" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="704" y="176" font-size="16" font-weight="700" fill="#041E49">Susun tugas</text>
+    <text x="672" y="212" font-size="12.5" fill="#444746">Lampiran, tenggat, poin, dan</text>
+    <text x="672" y="231" font-size="12.5" fill="#444746">rubrik penilaian dalam satu layar.</text>
+    <rect x="672" y="246" width="76" height="16" rx="8" fill="#FEEFC3"/>
+    <text x="710" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="#3B2E00">Draf otomatis</text>
+
+    <g filter="url(#shadow)"><rect x="933" y="142" width="263" height="130" rx="16" fill="#F0F4F9"/></g>
+    <circle cx="961" cy="170" r="15" fill="#0B57D0"/>
+    <text x="961" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="987" y="176" font-size="16" font-weight="700" fill="#041E49">Nilai &amp; kembalikan</text>
+    <text x="955" y="212" font-size="12.5" fill="#444746">Beri skor rubrik, komentar pribadi,</text>
+    <text x="955" y="231" font-size="12.5" fill="#444746">lalu kembalikan atau minta revisi.</text>
+    <rect x="955" y="246" width="88" height="16" rx="8" fill="#C4EED0"/>
+    <text x="999" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="#072711">Umpan balik</text>
+
+    <!-- student steps -->
+    <g filter="url(#shadow)"><rect x="84" y="422" width="263" height="130" rx="16" fill="#F4FAF6"/></g>
+    <circle cx="112" cy="450" r="15" fill="#146C2E"/>
+    <text x="112" y="455" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="138" y="456" font-size="16" font-weight="700" fill="#072711">Gabung kelas</text>
+    <text x="106" y="492" font-size="12.5" fill="#444746">Buka tautan undangan atau</text>
+    <text x="106" y="511" font-size="12.5" fill="#444746">masukkan kode 5–8 karakter.</text>
+
+    <g filter="url(#shadow)"><rect x="367" y="422" width="263" height="130" rx="16" fill="#F4FAF6"/></g>
+    <circle cx="395" cy="450" r="15" fill="#146C2E"/>
+    <text x="395" y="455" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="421" y="456" font-size="16" font-weight="700" fill="#072711">Baca materi</text>
+    <text x="389" y="492" font-size="12.5" fill="#444746">PDF, slide, video, dan dokumen</text>
+    <text x="389" y="511" font-size="12.5" fill="#444746">dengan catatan serta komentar.</text>
+
+    <g filter="url(#shadow)"><rect x="650" y="422" width="263" height="130" rx="16" fill="#F4FAF6"/></g>
+    <circle cx="678" cy="450" r="15" fill="#146C2E"/>
+    <text x="678" y="455" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="704" y="456" font-size="16" font-weight="700" fill="#072711">Serahkan tugas</text>
+    <text x="672" y="492" font-size="12.5" fill="#444746">Tambahkan berkas atau tautan,</text>
+    <text x="672" y="511" font-size="12.5" fill="#444746">lalu kirim jawaban sebelum tenggat.</text>
+
+    <g filter="url(#shadow)"><rect x="933" y="422" width="263" height="130" rx="16" fill="#F4FAF6"/></g>
+    <circle cx="961" cy="450" r="15" fill="#146C2E"/>
+    <text x="961" y="455" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="987" y="456" font-size="16" font-weight="700" fill="#072711">Terima umpan balik</text>
+    <text x="955" y="492" font-size="12.5" fill="#444746">Lihat nilai, rincian rubrik, dan</text>
+    <text x="955" y="511" font-size="12.5" fill="#444746">komentar guru di Nilai saya.</text>
+  </g>
+</svg>

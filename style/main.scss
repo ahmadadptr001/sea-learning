@@ -1,0 +1,63 @@
+@use 'base';
+@use 'public';
+@use 'class-relay';
+@use 'class-flow';
+@use 'cta-laser';
+@use 'user-cursor';
+@use 'shell';
+@use 'content';
+@use 'reader';
+@use 'profile';
+@use 'tasks';
+@use 'grading';
+@use 'calendar';
+@use 'agenda-folder';
+@use 'reorder';
+@use 'settings';
+
+.panel-triggers,.panel-heading{display:none}
+@supports selector(:popover-open) {
+  @media(max-width:599px){
+    body:has(.compact-sheet:popover-open){overflow:hidden}
+    .panel-triggers{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+    .panel-triggers .btn{padding-inline:12px;min-width:0;max-width:100%;font-size:13px;gap:6px}
+    .panel-triggers .btn:first-child{margin-right:auto;flex-shrink:1}
+    .panel-triggers .btn:last-child{flex:none}
+    .compact-sheet:not(:popover-open){display:none}
+    .compact-sheet:popover-open{
+      position:fixed;inset:auto 0 0;width:100%;max-width:none;height:fit-content;max-height:88dvh;
+      padding:0 16px max(24px,env(safe-area-inset-bottom));margin:0;
+      overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;
+      background:var(--surface);color:var(--text);border:none;border-radius:24px 24px 0 0;
+      box-shadow:0 -6px 28px rgba(30,52,80,.14);animation:slide-panel .25s cubic-bezier(.2,0,0,1)
+    }
+    .compact-sheet::backdrop{background:rgba(16,36,64,.38)}
+    .compact-sheet .panel-heading{position:sticky;top:0;z-index:2;background:var(--surface);display:flex;align-items:center;justify-content:space-between;min-height:60px;margin-bottom:8px;border-bottom:1px solid var(--line);font-size:18px}
+    .panel-heading .ib{margin-right:-6px}
+    .tree>.spread{padding:0}
+    .compact-sheet :is(.segment button,.btn,.file-picker button){min-height:44px}
+    .mark-roster:popover-open{display:flex}
+    .mark-roster .pupils{max-height:56dvh}
+    .mark-roster .student-search,.mark-roster .actions{margin-inline:0}
+    .grading>.metrics{margin:0 12px 12px;gap:8px}
+    .grading>.metrics .metric{padding:10px 12px;min-height:80px;border-radius:14px}
+    .grading>.metrics .metric>strong{font-size:22px}
+    .grading>.metrics .metric small{font-size:11px}
+    .grading .tool-head{padding-bottom:10px}
+    .grading .work-reader{height:clamp(465px,78dvh,740px)}
+    .studio-grid .reader:not(.zoom){min-height:340px}
+    .reader:not(.zoom) .canvas.documents{min-height:230px;max-height:62dvh}
+    .reader-top{min-height:52px;gap:4px 8px;padding-block:6px}
+    .reader-top>.cut{flex:1}
+    .reader-top>.reader-actions{justify-content:flex-end}
+    .studio .reader-top:has(.reader-actions button:nth-child(2))>.reader-actions,
+    .studio .reader-top:has(.reader-actions button:nth-child(3))>.reader-actions{flex-basis:100%}
+    .pager{gap:0;line-height:1.2}
+    .pager .jump{font-size:12px;gap:4px}
+    .pager .jump input{width:35px;height:40px}
+    .reader-top :is(.chip,select){flex:none}
+    .work-reader select.chip{height:44px}
+    .reader-top .reader-actions{margin-left:auto}
+  }
+}
+@keyframes slide-panel{from{transform:translateY(100%)}to{transform:translateY(0)}}

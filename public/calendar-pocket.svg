@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 94" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#abcef9"/>
+      <stop offset=".16" stop-color="#9cc3f5"/>
+      <stop offset=".67" stop-color="#89b1ed"/>
+      <stop offset=".96" stop-color="#7ba5e1"/>
+      <stop offset="1" stop-color="#6995ce"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2="0">
+      <stop stop-color="#5484bb" stop-opacity=".25"/>
+      <stop offset=".025" stop-color="#0d55b9" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#57b9ff" stop-opacity=".07"/>
+      <stop offset=".96" stop-color="#1254b8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#527ebe" stop-opacity=".32"/>
+    </linearGradient>
+    <path id="shape" d="M1 24Q1 2 26 2H66C86 2 85 19 104 19H305Q319 19 319 30V65Q319 92 293 92H27Q1 92 1 66Z"/>
+    <path id="wave" d="M4 63Q49 42 104 64T204 66Q239 52 278 63Q303 70 316 69"/>
+  </defs>
+  <use href="#shape" fill="url(#blue)" stroke="#6595ce" stroke-width="1.5"/>
+  <use href="#shape" fill="url(#rim)"/>
+  <path d="M3 30V24Q3 4 26 4H66C85 4 84 21 104 21H305Q317 21 317 30" stroke="#f2f9ff" stroke-opacity=".49" stroke-width="2"/>
+  <g stroke-linecap="round">
+    <g stroke="#eaf4ff" stroke-opacity=".43" stroke-width="1.7">
+      <use href="#wave" y="2"/>
+      <use href="#wave" y="15"/>
+    </g>
+    <g stroke="#497bb8" stroke-opacity=".52" stroke-width="2">
+      <use href="#wave"/>
+      <use href="#wave" y="13"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+// Only take over once the user has actually moved a mouse. The overlay is
+// clipped to the viewport so the name never adds horizontal scroll space.
+sea-user-cursor {
+  position:fixed; inset:0; z-index:2147483646;
+  overflow:clip; pointer-events:none; user-select:none; visibility:hidden;
+  --ink:var(--cursor-fill,#155fe1);
+  svg,span,i {position:absolute; top:0; left:0}
+  svg {
+    fill:var(--ink); stroke:var(--cursor-edge,#fff); stroke-width:1.5;
+    filter:drop-shadow(0 2px 2px #041e492e);
+    transform-origin:2.5px 2.5px;
+  }
+  span {
+    max-width:min(140px,42vw); padding:4px 12px;
+    overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+    background:var(--ink); color:var(--cursor-text,#fff);
+    border-radius:999px; font:650 13px/17px var(--heading);
+    letter-spacing:-.18px; box-shadow:0 3px 9px #06284a24,0 0 0 1px #ffffff38;
+  }
+  .cursor-dot {
+    opacity:0; width:7px; height:7px; margin:-3.5px; border-radius:50%;
+    background:var(--ink); border:1.5px solid var(--cursor-edge,#fff);
+    box-shadow:0 1px 4px #041e4940;
+  }
+  .cursor-aim {
+    opacity:0;
+    filter:drop-shadow(0 0 1px var(--cursor-edge,#fff));
+    i {
+      width:var(--arm); height:var(--arm); border:solid var(--ink); border-width:2.25px 0 0 2.25px;
+      border-top-left-radius:var(--bend); transform-origin:0 0;
+    }
+    i:nth-child(2){left:100%; transform:rotate(90deg)}
+    i:nth-child(3){left:100%; top:100%; transform:rotate(180deg)}
+    i:nth-child(4){top:100%; transform:rotate(270deg)}
+  }
+  &[data-aim] {svg,span {opacity:0} .cursor-dot {opacity:1}}
+  @media (prefers-reduced-motion:no-preference) {
+    svg,span,.cursor-dot {transition:opacity .1s}
+  }
+}
+@media (any-hover:hover) and (any-pointer:fine) and (forced-colors:none) {
+  html[data-sea-cursor]:not([data-dragging]):not(:has(:is(dialog[open],:popover-open))) {
+    &, * {cursor:none!important}
+    sea-user-cursor[data-on] {visibility:visible}
+  }
+}
+@media print {sea-user-cursor {display:none}}

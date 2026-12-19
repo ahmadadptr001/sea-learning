@@ -1,0 +1,110 @@
+.hero .hero-art {container-type:inline-size; position:relative}
+.class-relay {
+  --signal:var(--relay-accent,#125ad2);
+  --muted:color-mix(in srgb,var(--text) 68%,var(--page));
+  --hairline:color-mix(in srgb,var(--text) 22%,transparent);
+  --duration:3.2s;
+  // The tracks meet the three SVG endpoints at 14%, 50% and 86%.
+  display:grid; grid-template-columns:21% 32% 47%; grid-template-rows:repeat(3,28%); row-gap:8%;
+  width:100%; height:clamp(218px,64cqi,320px); font-family:var(--heading);
+  button {background:none; box-shadow:none; border-radius:5px}
+  button:focus-visible {outline-offset:4px}
+}
+.relay-source {
+  grid-column:1; grid-row:1/4; align-self:center; position:relative;
+  display:grid; place-items:center; color:var(--signal);
+  strong {
+    position:absolute; top:calc(100% + .36em); white-space:nowrap; color:var(--text);
+    font-size:clamp(12px,3.48cqi,17px); font-weight:600; letter-spacing:-.04em;
+  }
+}
+.relay-book {width:100%; height:auto; overflow:visible}
+.relay-leaf {transform-origin:50% 50%; opacity:0; stroke-width:2.6}
+.relay-toggle {
+  position:absolute; top:calc(100% + clamp(23px,7cqi,34px)); display:flex; align-items:center;
+  min-height:44px; width:100%; gap:4px; justify-content:center; color:var(--muted);
+  svg {width:16px; stroke-width:2.4}
+  &:hover {color:var(--signal)}
+  span {height:2px; width:16%; border-radius:2px; background:var(--hairline); overflow:hidden}
+  i {display:block; height:100%; background:var(--signal); transform-origin:left; transform:scaleX(0)}
+  span:has(~ .counting) i {transform:scaleX(1)}
+}
+.relay-lines {
+  grid-column:2; grid-row:1/4; width:100%; height:100%; overflow:visible;
+  stroke-linecap:round; pointer-events:none; stroke:var(--signal);
+}
+.relay-wire {stroke:var(--hairline); stroke-width:1.15; vector-effect:non-scaling-stroke}
+.connected .relay-wire {stroke:var(--signal)}
+.relay-strand {opacity:0; stroke-width:.48}
+.connected .relay-strand {
+  opacity:.24;
+  &:nth-child(4),&:nth-child(5) {opacity:.57}
+  &:nth-child(3),&:nth-child(6) {opacity:.39}
+}
+.relay-pulse,.relay-point {opacity:0; stroke-width:2.3}
+.relay-pulse {stroke-dasharray:15 120}
+.relay-point {stroke-dasharray:.1 120; stroke-width:4.4}
+.relay-choice {
+  grid-column:3; display:flex; align-items:center; padding-left:3.6cqi; gap:3cqi;
+  width:100%; height:100%; text-align:left; font-family:inherit; color:var(--muted);
+  .relay-icon {display:flex; flex:none; width:8.3cqi; color:inherit}
+  svg {width:100%; height:auto}
+  &:is(:hover,:focus-visible) {color:var(--text)}
+  &[aria-pressed=true] {color:var(--signal)}
+  &[aria-pressed=true] small {color:var(--text)}
+}
+.relay-copy {
+  display:grid; gap:.8cqi;
+  strong {font-size:clamp(18px,5.48cqi,27px); line-height:1.08; font-weight:580; letter-spacing:-.055em}
+  small {font-size:clamp(12px,3.18cqi,16px); line-height:1.3; font-weight:440; letter-spacing:-.02em}
+}
+@keyframes relay-travel {
+  0% {stroke-dashoffset:16; opacity:0}
+  15%,89% {opacity:1}
+  100% {stroke-dashoffset:-102; opacity:0}
+}
+@keyframes relay-progress {to {transform:scaleX(1)}}
+@keyframes relay-turn {
+  0% {transform:scaleX(-1) skewY(0deg); opacity:0}
+  18%,82% {opacity:1}
+  50% {transform:scaleX(.04) skewY(31deg)}
+  100% {transform:scaleX(1) skewY(0deg); opacity:0}
+}
+@keyframes relay-press {
+  0%,100% {scale:1}
+  32% {scale:.89}
+  66% {scale:1.065}
+}
+@keyframes relay-pen {from {stroke-dashoffset:100} to {stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference) {
+  .relay-wire,.relay-strand {transition:stroke .4s,opacity .55s}
+  .relay-choice,.relay-choice small {transition:color .35s}
+  .relay-choice:active .relay-copy {translate:0 1px}
+  html[data-hydrated] .class-relay {
+    .counting i {animation:relay-progress var(--duration) linear infinite}
+    &.paused .counting i {animation-play-state:paused}
+    // Each new selection turns a page, sends the signal, then presses the icon.
+    .turning {animation:relay-turn .73s cubic-bezier(.41,0,.36,1) both}
+    .connected .relay-strand {
+      stroke-dasharray:100; animation:relay-pen .92s .15s cubic-bezier(.3,0,.3,1) both;
+      &:nth-child(3),&:nth-child(6) {animation-delay:.22s}
+      &:nth-child(2),&:nth-child(7) {animation-delay:.29s}
+    }
+    .connected .relay-pulse,.connected .relay-point {animation:relay-travel .87s .22s cubic-bezier(.35,0,.28,1) both}
+    .connected .relay-point {animation-delay:.13s}
+    .relay-choice[aria-pressed=true] {
+      .relay-icon {animation:relay-press .55s .87s ease-out}
+      .relay-detail {stroke-dasharray:100; animation:relay-pen .55s 1.02s ease-out both}
+    }
+    &:not([data-visible]) * {animation-play-state:paused!important}
+  }
+}
+@media (prefers-reduced-motion:reduce), print {
+  .relay-toggle {display:none}
+}
+@container (max-width:405px) {
+  .class-relay {grid-template-columns:21% 26% 53%}
+  .relay-choice {padding-left:3cqi; gap:2.8cqi}
+  .relay-icon {width:9.3cqi}
+  .relay-toggle {gap:3px; min-width:70px}
+}

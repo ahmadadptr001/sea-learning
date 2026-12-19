@@ -1,0 +1,49 @@
+.settings .box{padding:24px}
+.settings .box h2{margin-bottom:14px}
+.settings .option-row{cursor:auto}
+.settings label.option-row,.settings .option-row label{cursor:pointer}
+.settings .option-row>span,.settings .option-row>div{min-width:0;overflow-wrap:anywhere}
+.settings .option-row .btn{flex-shrink:0}
+.settings .option-row .actions{justify-content:end;gap:4px 14px}
+.settings .share-class{display:flex;gap:8px;align-items:center;min-height:44px}
+.settings-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.settings .box h2+.settings-fields{margin-top:20px}
+.class-settings{max-width:760px}
+.class-settings form,.account-settings .settings-main,.account-settings fieldset{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.class-settings form:not([data-pending=true]) .settings-save{display:none}
+.settings .setting-select{position:relative;flex-direction:column;align-items:start;gap:0;justify-content:center}
+.setting-select select{position:absolute;inset:0;width:100%;height:100%;appearance:none;padding:20px 32px 0 0;font-size:13px;color:var(--secondary)}
+.setting-select>strong{margin-bottom:17px}
+.setting-select svg{position:absolute;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
+.settings-save{position:sticky;bottom:20px;z-index:5;background:var(--surface);border-radius:20px;padding:12px 18px;box-shadow:var(--popup)}
+.danger-zone{margin-top:20px}
+.account-settings>h1{margin-bottom:24px}
+.profile-grid{display:grid;grid-template-columns:clamp(250px,23vw,300px) minmax(0,676px);align-items:start;gap:24px}
+.profile-card{text-align:center;display:flex;flex-direction:column;align-items:center;overflow-wrap:anywhere}
+.profile-card.box h2{font-size:24px;margin:16px 0 4px}
+.profile-card .chip{margin-block:10px}
+.profile-card p,.profile-card h2{max-width:100%}
+button.profile-photo{display:flex;position:relative;border-radius:50%;margin-top:8px}
+button.profile-photo>span:last-child{display:grid;position:absolute;bottom:0;right:0;place-items:center;border-radius:50%;width:30px;height:30px;color:var(--primary);background:var(--panel);border:2px solid var(--surface)}
+button.profile-photo:hover{box-shadow:var(--shadow)}
+.settings-main{min-width:0}
+.settings-fields+.option-row{margin-top:10px}
+.settings-main .option-row{min-height:58px}
+.profile-edit .link{min-height:40px}
+.settings .recovery-code{margin-top:8px}
+#mfa .recovery-code{display:block;white-space:pre-wrap}
+#delete-class .field{margin-top:28px}
+@media(max-width:950px){
+ .profile-grid{grid-template-columns:minmax(0,1fr);max-width:760px}
+ .profile-card{padding-block:18px}
+}
+@media(max-width:640px){
+ .settings .box{padding:20px 16px}
+ .settings-fields{grid-template-columns:minmax(0,1fr)}
+ .class-settings .option-row>.actions{display:grid;justify-items:end}
+ .settings .option-row>.actions .btn{padding-inline:0}
+ .settings .option-row>.actions .share-class{font-size:13px}
+ .settings .option-row>.actions svg{display:none}
+ .settings-save .grow{flex-basis:100%}
+ .settings-save{bottom:12px;justify-content:end}
+}
